@@ -1,0 +1,150 @@
+version: "v0.4"
+project:
+  name: "Two infinite obstructions to Chung's central binomial gcd formula"
+  description: >-
+    We disprove Conjecture 5.2 of Chan-Liang Chung. Two independent obstructions
+    at three and five, an exact gcd, infinitely many equality cases, a cubic
+    lower count in the digit budget, and bounded waits for packets of exceptions
+    describe the odd case. A further family answers the infinitude question for
+    even integers outside the class 2^r+2. No fixed real multiple works eventually.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT]
+  msc2020: [11B65, 11A05]
+
+sources:
+  - title: "On the greatest common divisor of central binomial coefficients with coprime lower and upper indices"
+    authors: ["Chan-Liang Chung"]
+    id: "https://arxiv.org/abs/2612.11603v1"
+    type: paper
+    location: "arXiv:2612.11603v1, Section 5, Conjecture 5.2 and the even problem on page 11"
+    relationship: adapts
+    note: "Problem and digit criterion. The paper poses, rather than proves, the assertions addressed here."
+    license: CC-BY-NC-ND-4.0
+    author_endorsement: not-contacted
+  - title: "Preregister Chung Conjecture 5.2: odd central-binomial gcd counterexample"
+    id: "https://github.com/the-omega-institute/trureturing/issues/41757"
+    type: web discussion
+    relationship: background
+    note: "Earlier account of a single Lucas obstruction at 10460353935. No proof code imported."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Are there infinitely many odd n for which the gcd of the coprime central-band binomial coefficients is not n p?"
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/302902"
+    type: web discussion
+    relationship: adapts
+    note: "Infinitude question and earlier example at 4782975."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Arxiv/2612.11603/CentralBinomialGcd.lean"
+    relationship: builds-on
+    note: "The four definitions and their documentation are copied under Apache-2.0. No upstream conjecture is imported."
+
+status:
+  scope: >-
+    All 15 named solution theorems are proved. Counts exclude the intentional,
+    isolated Challenge.lean statement placeholders. Neither the exact gcd on all
+    rows nor Conjectures 5.1 or 5.3 is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Chung.gcdCoprimeBand_odd_family
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.gcdCoprimeBand_odd_infinite
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.not_gcdCoprimeBand_odd
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.cubic_logarithmic_count
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.sharp_bounded_gaps
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.logarithmic_count
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.every_cadence
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.gcdCoprimeBand_five_infinite
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.five_seed
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.gcdCoprimeBand_exact
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.gcdCoprimeBand_even_infinite
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.binary_equality
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.gcdCoprimeBand_equality_infinite
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.no_eventual_multiplier
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Chung.no_real_multiplier
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4 and Mathlib with lake, leanchecker, and Comparator, plus Python scripts for finite arithmetic checks.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed.

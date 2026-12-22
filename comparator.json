@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Chung.gcdCoprimeBand_odd_family",
+    "Chung.gcdCoprimeBand_odd_infinite",
+    "Chung.not_gcdCoprimeBand_odd",
+    "Chung.cubic_logarithmic_count",
+    "Chung.sharp_bounded_gaps",
+    "Chung.logarithmic_count",
+    "Chung.every_cadence",
+    "Chung.gcdCoprimeBand_five_infinite",
+    "Chung.five_seed",
+    "Chung.gcdCoprimeBand_exact",
+    "Chung.gcdCoprimeBand_even_infinite",
+    "Chung.binary_equality",
+    "Chung.gcdCoprimeBand_equality_infinite",
+    "Chung.no_eventual_multiplier",
+    "Chung.no_real_multiplier"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
